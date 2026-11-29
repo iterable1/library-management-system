@@ -28,23 +28,31 @@ Open Command Prompt or PowerShell in the project folder and run:
 py main.py
 ```
 
+You can also start the package directly:
+
+```text
+py -m library_app
+```
+
 The app initializes the SQLite schema on startup. If the database is empty, it adds the starter catalogue and sample records. It does not clear an existing populated database.
 
 ## Project files
 
 | File | Purpose |
 |---|---|
-| `main.py` | Tkinter interface and application startup |
-| `database.py` | SQLite schema, connection management, and demo data |
-| `books.py` | Catalogue operations |
-| `members.py` | Member registration and borrowing history |
-| `borrowing.py` | Issuing, returning, renewing, and overdue-loan operations |
-| `reservations.py` | Reservation queues |
-| `fines.py` | Fine and overdue calculations |
-| `authentication.py` | Login, password hashing, librarian accounts, and permissions |
-| `analytics.py` | Library summary data |
-| `library.db` | Active application database |
-| `info.db` | Empty legacy file; not used by the application |
+| `main.py` | Root launcher retained for compatibility |
+| `library_app/` | Python package containing the application |
+| `library_app/ui.py` | Tkinter interface |
+| `library_app/database.py` | SQLite schema, connection management, and demo data |
+| `library_app/books.py` | Catalogue operations |
+| `library_app/members.py` | Member registration and borrowing history |
+| `library_app/borrowing.py` | Issuing, returning, renewing, and overdue-loan operations |
+| `library_app/reservations.py` | Reservation queues |
+| `library_app/fines.py` | Fine and overdue calculations |
+| `library_app/authentication.py` | Login, password hashing, librarian accounts, and permissions |
+| `library_app/analytics.py` | Library summary data |
+| `library_app/database_setup.py` | Database setup entry point |
+| `library.db` | Active application database, stored at the project root |
 
 ## Current database contents
 
@@ -80,7 +88,11 @@ The administrator has access to all sections. Staff accounts have distinct, limi
 Only run this when you intend to discard all current library data. From the project folder, you can run it and print the newly generated credentials with:
 
 ```text
-py -c "import database; database.initialize(); print(database.replace_demo_data())"
+py -c "from library_app import database; database.initialize(); print(database.replace_demo_data())"
 ```
 
 The reset is not run automatically when the app starts. Back up `library.db` before using it.
+
+## License
+
+This project is licensed under the MIT License. See [LICENSE](./LICENSE) for the full license text.

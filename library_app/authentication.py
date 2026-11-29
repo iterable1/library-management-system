@@ -5,7 +5,7 @@ import hmac
 import secrets
 import sqlite3
 
-import database
+from . import database
 
 
 PASSWORD_ITERATIONS = 310_000

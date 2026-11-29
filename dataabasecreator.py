@@ -1,11 +1,7 @@
-"""Compatibility entry point for creating the library database."""
+"""Legacy compatibility entry point for database setup."""
 
-from authentication import ensure_default_admin
-from database import initialize, seed_demo_data
+from library_app.database_setup import main
 
 
 if __name__ == "__main__":
-    initialize()
-    seed_demo_data()
-    ensure_default_admin()
-    print("Library database and starter data are ready.")
+    main()

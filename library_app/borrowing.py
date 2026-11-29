@@ -2,9 +2,7 @@
 
 from datetime import date, datetime, timedelta
 
-import database
-import fines
-import reservations
+from . import database, fines, reservations
 
 
 LOAN_DAYS = 14

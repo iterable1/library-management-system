@@ -1,6 +1,6 @@
 """Book catalogue operations."""
 
-import database
+from . import database
 
 
 def add_book(title, author, isbn="", genre=""):

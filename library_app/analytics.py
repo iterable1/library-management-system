@@ -1,6 +1,6 @@
 """Simple catalogue and circulation summaries."""
 
-import database
+from . import database
 
 
 def summary():

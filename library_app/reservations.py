@@ -2,7 +2,7 @@
 
 from datetime import date
 
-import database
+from . import database
 
 
 def promote_next(conn, book_id):

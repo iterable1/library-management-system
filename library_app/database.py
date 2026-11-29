@@ -6,7 +6,7 @@ import sqlite3
 from pathlib import Path
 
 
-DATABASE_PATH = Path(__file__).with_name("library.db")
+DATABASE_PATH = Path(__file__).resolve().parent.parent / "library.db"
 
 
 @contextmanager
@@ -302,7 +302,7 @@ def replace_demo_data():
         conn.execute("DELETE FROM sqlite_sequence")
         counts = _insert_demo_data(conn)
 
-    import authentication
+    from . import authentication
 
     authentication.ensure_default_admin()
     with connection() as conn:
@@ -316,7 +316,7 @@ def replace_demo_data():
 if __name__ == "__main__":
     initialize()
     added = seed_demo_data()
-    from authentication import ensure_default_admin
+    from .authentication import ensure_default_admin
 
     ensure_default_admin()
     print("Library database is ready. Demo data {}.".format(

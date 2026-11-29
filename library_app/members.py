@@ -1,7 +1,6 @@
 """Library member registration and history operations."""
 
-import database
-import reservations
+from . import database, reservations
 
 
 def add_member(name, email="", phone=""):
